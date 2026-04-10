@@ -4,6 +4,15 @@ from .models import CustomUser
 
 
 class CustomTokenObtainPairSerializer(TokenObtainPairSerializer):
+    def validate(self, attrs):
+        data = super().validate(attrs)
+        user = self.user
+        if not (getattr(user, 'is_admin', False) or user.is_superuser):
+            raise serializers.ValidationError(
+                'Accès réservé aux administrateurs de la plateforme.'
+            )
+        return data
+
     @classmethod
     def get_token(cls, user):
         token = super().get_token(user)

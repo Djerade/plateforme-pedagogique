@@ -3,22 +3,107 @@
 @tailwind utilities;
 
 @layer base {
-  body { @apply bg-gray-50 text-gray-900 antialiased; }
-  h1 { @apply text-2xl font-bold; }
-  h2 { @apply text-xl font-semibold; }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-ink-50 text-ink-900 font-sans antialiased;
+  }
+  h1,
+  h2,
+  .font-display {
+    font-family: Fraunces, Georgia, serif;
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-primary-500/40 ring-offset-2;
+  }
 }
 
 @layer components {
-  .btn { @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2; }
-  .btn-primary { @apply btn bg-blue-700 text-white hover:bg-blue-800 focus:ring-blue-700; }
-  .btn-secondary { @apply btn bg-white text-gray-700 border border-gray-300 hover:bg-gray-50 focus:ring-blue-700; }
-  .btn-danger { @apply btn bg-red-600 text-white hover:bg-red-700 focus:ring-red-600; }
-  .card { @apply bg-white rounded-xl border border-gray-200 shadow-sm hover:shadow-md transition-shadow; }
-  .input { @apply w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-700 focus:border-blue-700; }
-  .badge { @apply inline-block px-2 py-0.5 rounded text-xs font-medium; }
-  .badge-cours { @apply badge bg-blue-100 text-blue-800; }
-  .badge-sujet { @apply badge bg-orange-100 text-orange-800; }
-  .badge-td { @apply badge bg-green-100 text-green-800; }
-  .badge-tp { @apply badge bg-purple-100 text-purple-800; }
-  .badge-autre { @apply badge bg-gray-100 text-gray-700; }
+  .page-shell {
+    @apply max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12;
+  }
+  .page-shell-wide {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-10;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-sm
+      transition-all duration-200 ease-out-expo
+      focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/50 focus-visible:ring-offset-2
+      disabled:opacity-50 disabled:pointer-events-none;
+  }
+  .btn-primary {
+    @apply btn bg-primary-600 text-white shadow-sm hover:bg-primary-700 hover:shadow-md active:scale-[0.98];
+  }
+  .btn-secondary {
+    @apply btn bg-white text-ink-700 border border-ink-200 shadow-sm hover:bg-ink-50 hover:border-ink-300;
+  }
+  .btn-ghost {
+    @apply btn text-ink-600 hover:bg-ink-100/80;
+  }
+  .btn-danger {
+    @apply btn bg-red-600 text-white hover:bg-red-700;
+  }
+
+  .card {
+    @apply bg-white rounded-2xl border border-ink-200/80 shadow-card transition-shadow duration-300;
+  }
+  .card-interactive {
+    @apply card hover:shadow-card-hover hover:border-primary-200/60 hover:-translate-y-0.5;
+  }
+
+  .input {
+    @apply w-full border border-ink-200 rounded-xl px-3.5 py-2.5 text-sm text-ink-900 placeholder:text-ink-400
+      bg-white shadow-sm
+      transition-colors
+      focus:border-primary-400 focus:ring-2 focus:ring-primary-500/20;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-lg text-xs font-semibold tracking-wide;
+  }
+  .badge-cours {
+    @apply badge bg-primary-50 text-primary-800 ring-1 ring-primary-100;
+  }
+  .badge-sujet {
+    @apply badge bg-amber-50 text-amber-900 ring-1 ring-amber-100;
+  }
+  .badge-td {
+    @apply badge bg-emerald-50 text-emerald-900 ring-1 ring-emerald-100;
+  }
+  .badge-tp {
+    @apply badge bg-violet-50 text-violet-900 ring-1 ring-violet-100;
+  }
+  .badge-autre {
+    @apply badge bg-ink-100 text-ink-700;
+  }
+
+  .skeleton {
+    @apply animate-pulse rounded-xl bg-ink-200/60;
+  }
+
+  .admin-layout {
+    @apply page-shell-wide flex flex-col lg:flex-row gap-8 lg:gap-12 items-start;
+  }
+
+  .skip-link {
+    @apply sr-only;
+  }
+  .scrollbar-none {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+
+  .skip-link:focus {
+    @apply fixed top-4 left-4 z-[100] px-4 py-2.5 bg-primary-700 text-white rounded-xl shadow-lg outline-none ring-2 ring-white/40;
+    width: auto;
+    height: auto;
+    clip: auto;
+    white-space: normal;
+    overflow: visible;
+  }
 }

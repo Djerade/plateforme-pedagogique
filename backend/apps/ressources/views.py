@@ -1,8 +1,7 @@
-from rest_framework import viewsets, permissions, status
+from rest_framework import viewsets, permissions
 from rest_framework.decorators import action
-from rest_framework.response import Response
+from django.db.models import F
 from django.http import FileResponse
-from django.shortcuts import get_object_or_404
 from .models import Ressource
 from .serializers import (
     RessourceListSerializer,
@@ -49,8 +48,9 @@ class RessourceViewSet(viewsets.ModelViewSet):
     @action(detail=True, methods=['get'], url_path='telecharger')
     def telecharger(self, request, pk=None):
         ressource = self.get_object()
-        ressource.nb_telechargements += 1
-        ressource.save(update_fields=['nb_telechargements'])
+        Ressource.objects.filter(pk=ressource.pk).update(
+            nb_telechargements=F('nb_telechargements') + 1
+        )
 
         response = FileResponse(
             ressource.fichier.open('rb'),

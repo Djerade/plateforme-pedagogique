@@ -1,19 +1,19 @@
 import { defineConfig } from 'vite'
-import vue from '@vitejs/plugin-vue'
+import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 import { fileURLToPath, URL } from 'node:url'
 
 export default defineConfig({
   plugins: [
-    vue(),
+    react(),
     VitePWA({
       registerType: 'autoUpdate',
       manifest: {
         name: 'Plateforme Pédagogique',
         short_name: 'Cours & Sujets',
         description: 'Téléchargez vos cours et sujets d\'examen',
-        theme_color: '#1d4ed8',
-        background_color: '#ffffff',
+        theme_color: '#0f766e',
+        background_color: '#f8fafc',
         display: 'standalone',
         start_url: '/',
         icons: [

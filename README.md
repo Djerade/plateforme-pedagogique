@@ -7,7 +7,7 @@ Plateforme de ressources pédagogiques (cours et sujets en PDF) organisées par 
 ## Stack technique
 
 - **Backend** : Python 3.11 + Django 4.2 + Django REST Framework + JWT
-- **Frontend** : Vue.js 3 + Vite + Pinia + Tailwind CSS + PWA
+- **Frontend** : React 18 + Vite + Zustand + React Router + Tailwind CSS + PWA
 - **Base de données** : PostgreSQL (prod) / SQLite (dev)
 - **Serveur** : Gunicorn + Nginx
 
@@ -46,7 +46,7 @@ python manage.py runserver --settings=config.settings.development
 # API disponible sur http://127.0.0.1:8000
 ```
 
-### 3. Frontend Vue.js
+### 3. Frontend React
 ```bash
 cd frontend
 
